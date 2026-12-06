@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="TechFix Assistência Técnica — site de demonstração de portfólio. Assistência fictícia de celulares e informática em São Roque – SP: troca de tela, bateria, formatação, upgrade de SSD e mais. Preços, prazos e contatos são fictícios." />
+    <link rel="icon" href="data:," />
+    <title>TechFix Assistência Técnica — Celular e Informática | Site de Demonstração</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --bg-2: #e9eff7;
+        --surface: #ffffff;
+        --surface-2: #f0f5fb;
+        --ink: #0f1e33;
+        --ink-soft: #4c5f78;
+        --line: #d7e1ee;
+        --accent: #0b6bff;
+        --accent-2: #00b4d8;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(11, 107, 255, 0.1);
+        --hero-bg: #081a30;
+        --hero-bg-2: #0b2a4d;
+        --wa: #22b358;
+        --wa-ink: #ffffff;
+        --star: #f5a623;
+        --header-bg: rgba(244, 247, 251, 0.88);
+        --shadow: 0 18px 40px rgba(8, 26, 48, 0.14);
+        --radius: 14px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1420;
+          --bg-2: #0d1a2b;
+          --surface: #122238;
+          --surface-2: #16293f;
+          --ink: #eaf2fb;
+          --ink-soft: #a7b9cf;
+          --line: #22374f;
+          --accent: #4d94ff;
+          --accent-2: #38c6e8;
+          --accent-ink: #06182e;
+          --accent-soft: rgba(77, 148, 255, 0.16);
+          --hero-bg: #061120;
+          --hero-bg-2: #0a2138;
+          --header-bg: rgba(10, 20, 32, 0.88);
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: "Inter", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+      h1, h2, h3, .logo { font-family: "Space Grotesk", "Inter", sans-serif; line-height: 1.2; }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 72px 0; }
+      .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+      h2 { font-size: clamp(1.75rem, 4vw, 2.45rem); margin-bottom: 12px; }
+      .lead { color: var(--ink-soft); font-size: 1.06rem; max-width: 660px; }
+      .center { text-align: center; }
+      .center .lead { margin: 0 auto; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: 13px 26px; border-radius: 10px; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform 0.15s, box-shadow 0.15s; }
+      .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+      .btn-wa { background: var(--wa); color: var(--wa-ink); }
+      .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 0.92rem; }
+      /* Header */
+      header { position: sticky; top: 0; z-index: 60; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+      .logo { font-size: 1.3rem; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+      .logo span { color: var(--accent); }
+      .logo small { display: block; font-family: "Inter", sans-serif; font-size: 0.6rem; letter-spacing: 0.26em; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; }
+      .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+      .nav-links a { text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink-soft); display: inline-flex; align-items: center; min-height: 44px; }
+      .nav-links a:hover { color: var(--accent); }
+      .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-size: 1.35rem; min-width: 48px; min-height: 48px; padding: 6px 12px; cursor: pointer; line-height: 1; }
+      /* Hero */
+      .hero { padding: 0; background: linear-gradient(135deg, var(--hero-bg), var(--hero-bg-2)); color: #eef5ff; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; padding: 64px 0; }
+      .demo-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(56, 198, 232, 0.16); border: 1px solid rgba(56, 198, 232, 0.55); color: #8fe3f7; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; padding: 8px 14px; border-radius: 999px; margin-bottom: 18px; }
+      .hero h1 { font-size: clamp(2.05rem, 4.8vw, 3.15rem); margin-bottom: 16px; color: #fff; }
+      .hero h1 em { font-style: normal; color: var(--accent-2); }
+      .hero p.lead { color: #b9cde4; margin-bottom: 26px; }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+      .hero-cta .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+      .trust-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; list-style: none; }
+      .trust-badges li { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 8px 14px; font-size: 0.88rem; font-weight: 600; color: #dbe9fa; }
+      .hero-media { position: relative; }
+      .hero-media img { width: 100%; height: 100%; min-height: 340px; max-height: 480px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+      .hero-card { position: absolute; left: 16px; bottom: 16px; background: var(--surface); color: var(--ink); border-radius: 12px; padding: 14px 18px; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+      .hero-card strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; }
+      .hero-card span { color: var(--ink-soft); font-size: 0.88rem; }
+      /* Diferenciais */
+      .diffs { padding: 0; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+      .diff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 34px 0; }
+      .diff { display: flex; gap: 14px; align-items: flex-start; }
+      .diff .icon { font-size: 1.7rem; line-height: 1.2; flex-shrink: 0; }
+      .diff h3 { font-size: 1.02rem; margin-bottom: 4px; }
+      .diff p { color: var(--ink-soft); font-size: 0.9rem; }
+      /* Serviços */
+      .tabs { display: flex; gap: 10px; margin: 32px 0 24px; flex-wrap: wrap; }
+      .tab-btn { min-height: 48px; padding: 12px 26px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft); font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+      .tab-btn[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+      .service .icon { font-size: 1.9rem; line-height: 1.2; }
+      .service h3 { font-size: 1.15rem; }
+      .service p { color: var(--ink-soft); font-size: 0.94rem; flex: 1; }
+      .service-meta { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; flex-wrap: wrap; }
+      .price { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--accent); font-size: 1.02rem; }
+      .price small { display: block; font-family: "Inter", sans-serif; font-weight: 500; color: var(--ink-soft); font-size: 0.76rem; }
+      .deadline { font-weight: 600; font-size: 0.9rem; text-align: right; }
+      .deadline small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.76rem; }
+      .services-note { margin-top: 22px; color: var(--ink-soft); font-size: 0.92rem; }
+      /* Como funciona */
+      .how { background: var(--bg-2); }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; }
+      .step .num { font-family: "Space Grotesk", sans-serif; font-size: 2.3rem; color: var(--accent); font-weight: 700; line-height: 1; margin-bottom: 10px; }
+      .step h3 { font-size: 1.08rem; margin-bottom: 6px; }
+      .step p { color: var(--ink-soft); font-size: 0.94rem; }
+      /* Simulador */
+      .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 8px; }
+      .sim-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; box-shadow: var(--shadow); }
+      .field { margin-bottom: 18px; }
+      .field label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+      .field select { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 1rem; }
+      .field select:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      .sim-result { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 12px; padding: 20px; margin: 20px 0; }
+      .sim-result .sim-price { font-family: "Space Grotesk", sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+      .sim-result p { color: var(--ink-soft); font-size: 0.94rem; margin-top: 4px; }
+      .sim-result strong { color: var(--ink); }
+      .sim-box .btn { width: 100%; }
+      .sim-note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 14px; text-align: center; }
+      .sim-photo img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .sim-photo figcaption { color: var(--ink-soft); font-size: 0.88rem; margin-top: 10px; }
+      /* Depoimentos */
+      .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+      .testi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
+      .stars { color: var(--star); font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 12px; }
+      .testi p { color: var(--ink-soft); font-size: 0.97rem; margin-bottom: 16px; }
+      .testi strong { display: block; font-size: 0.98rem; }
+      .testi span { color: var(--ink-soft); font-size: 0.86rem; }
+      /* FAQ */
+      .faq-list { max-width: 780px; margin: 32px auto 0; }
+      .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+      .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 14px; text-align: left; background: none; border: none; color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 700; padding: 18px 20px; min-height: 56px; cursor: pointer; }
+      .faq-q .chev { color: var(--accent); font-size: 1.2rem; transition: transform 0.2s; flex-shrink: 0; }
+      .faq-q[aria-expanded="true"] .chev { transform: rotate(180deg); }
+      .faq-a { padding: 0 20px 20px; color: var(--ink-soft); font-size: 0.96rem; }
+      /* Contato */
+      .contact { background: var(--bg-2); }
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+      .contact-info { list-style: none; margin-top: 24px; display: grid; gap: 16px; }
+      .contact-info li { display: flex; gap: 14px; align-items: flex-start; }
+      .contact-info .icon { font-size: 1.4rem; line-height: 1.3; flex-shrink: 0; }
+      .contact-info strong { display: block; }
+      .contact-info span { color: var(--ink-soft); font-size: 0.95rem; }
+      .contact-photo img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      /* Sobre o desenvolvedor */
+      .dev-note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 26px 28px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+      .dev-note .icon { font-size: 2.2rem; line-height: 1.2; }
+      .dev-note p { color: var(--ink-soft); font-size: 0.98rem; max-width: 820px; }
+      .dev-note strong { color: var(--ink); }
+      /* Rodapé */
+      footer { background: var(--hero-bg); color: #b9cde4; padding: 44px 0 34px; }
+      footer .foot-grid { display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; margin-bottom: 26px; }
+      footer .logo { color: #fff; }
+      footer .logo small { color: #7e97b5; }
+      footer nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
+      footer nav a { text-decoration: none; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; min-height: 44px; }
+      footer nav a:hover { color: #fff; }
+      .credit { border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 20px; font-size: 0.88rem; color: #8fa6c2; max-width: 900px; }
+      /* WhatsApp flutuante */
+      .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; text-decoration: none; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+      .wa-float:hover { transform: translateY(-2px); }
+      /* Responsivo */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; padding: 48px 0; }
+        .diff-grid { grid-template-columns: repeat(2, 1fr); }
+        .service-grid { grid-template-columns: repeat(2, 1fr); }
+        .steps { grid-template-columns: repeat(2, 1fr); }
+        .testi-grid { grid-template-columns: 1fr; }
+        .sim-grid, .contact-grid { grid-template-columns: 1fr; }
+        section { padding: 56px 0; }
+      }
+      @media (max-width: 640px) {
+        .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+        .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 16px; box-shadow: var(--shadow); }
+        .nav-links.open { display: flex; }
+        .nav-links a { padding: 6px 0; width: 100%; }
+        .nav-links .btn { margin-top: 8px; }
+        header .nav { position: relative; }
+        .diff-grid, .service-grid, .steps { grid-template-columns: 1fr; }
+        .hero-cta .btn { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="logo" href="#inicio">Tech<span>Fix</span><small>Assistência Técnica</small></a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a class="btn btn-wa btn-sm" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechFix%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="demo-badge">🔧 Site de demonstração • Portfólio</span>
+            <h1>Seu celular ou PC quebrou? <em>A gente resolve.</em></h1>
+            <p class="lead">Troca de tela, bateria, formatação, upgrade e reparo de placa com diagnóstico honesto, orçamento gratuito e garantia por escrito — em São Roque – SP.</p>
+            <div class="hero-cta">
+              <a class="btn btn-wa" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechFix%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">💬 Pedir orçamento</a>
+              <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+            </div>
+            <ul class="trust-badges">
+              <li>🛡️ Garantia de 90 dias</li>
+              <li>🔍 Orçamento grátis</li>
+              <li>⚡ Serviço no mesmo dia*</li>
+            </ul>
+          </div>
+          <div class="hero-media">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Placa de circuito eletrônico em bancada de reparo" loading="eager" />
+            <div class="hero-card">
+              <strong>+2.500 aparelhos reparados</strong>
+              <span>Número fictício, apenas para demonstração do layout.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diferenciais -->
+      <section class="diffs" aria-label="Diferenciais">
+        <div class="wrap diff-grid">
+          <div class="diff">
+            <span class="icon" aria-hidden="true">🛡️</span>
+            <div>
+              <h3>Garantia de 90 dias</h3>
+              <p>Todo reparo sai com garantia por escrito da peça e da mão de obra.</p>
+            </div>
+          </div>
+          <div class="diff">
+            <span class="icon" aria-hidden="true">🔍</span>
+            <div>
+              <h3>Orçamento sem compromisso</h3>
+              <p>Diagnóstico gratuito: você só paga se aprovar o serviço.</p>
+            </div>
+          </div>
+          <div class="diff">
+            <span class="icon" aria-hidden="true">⚡</span>
+            <div>
+              <h3>Serviço no mesmo dia</h3>
+              <p>Reparos simples prontos no mesmo dia, conforme disponibilidade de peças.</p>
+            </div>
+          </div>
+          <div class="diff">
+            <span class="icon" aria-hidden="true">💎</span>
+            <div>
+              <h3>Peças de qualidade</h3>
+              <p>Trabalhamos com peças testadas e aprovadas antes da instalação.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Serviços -->
+      <section id="servicos">
+        <div class="wrap">
+          <span class="eyebrow">Serviços e preços</span>
+          <h2>O que a gente conserta</h2>
+          <p class="lead">Preços transparentes, “a partir de”, com prazo estimado. O valor final é confirmado no orçamento gratuito, antes de qualquer reparo.</p>
+
+          <div class="tabs" role="tablist" aria-label="Tipo de aparelho">
+            <button class="tab-btn" id="tab-celulares" role="tab" aria-selected="true" aria-controls="panel-celulares" data-tab="celulares">📱 Celulares</button>
+            <button class="tab-btn" id="tab-informatica" role="tab" aria-selected="false" aria-controls="panel-informatica" data-tab="informatica">💻 Informática</button>
+          </div>
+
+          <div id="panel-celulares" role="tabpanel" aria-labelledby="tab-celulares">
+            <div class="service-grid">
+              <article class="service">
+                <span class="icon" aria-hidden="true">📲</span>
+                <h3>Troca de tela</h3>
+                <p>Tela trincada, touch falhando ou display sem imagem. Troca com teste completo de touch e brilho.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 249</span>
+                  <span class="deadline"><small>prazo estimado</small>Mesmo dia</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🔋</span>
+                <h3>Troca de bateria</h3>
+                <p>Bateria estufada, descarregando rápido ou desligando sozinha. Bateria nova com garantia.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 129</span>
+                  <span class="deadline"><small>prazo estimado</small>1 a 2 horas</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🔌</span>
+                <h3>Troca de conector de carga</h3>
+                <p>Cabo só carrega “de um jeito”, mau contato ou conector quebrado. Reparo ou troca da peça.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 149</span>
+                  <span class="deadline"><small>prazo estimado</small>Mesmo dia</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🧩</span>
+                <h3>Reparo de placa</h3>
+                <p>Aparelho que não liga, caiu na água ou tem curto na placa. Diagnóstico avançado em bancada.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 299</span>
+                  <span class="deadline"><small>prazo estimado</small>3 a 5 dias úteis</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🔊</span>
+                <h3>Alto-falante e microfone</h3>
+                <p>Som chiando, baixo ou microfone que ninguém escuta. Limpeza ou troca do componente.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 99</span>
+                  <span class="deadline"><small>prazo estimado</small>Mesmo dia</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">💾</span>
+                <h3>Backup e recuperação de dados</h3>
+                <p>Fotos, contatos e arquivos de aparelho com defeito. Tentativa de recuperação com sigilo total.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 149</span>
+                  <span class="deadline"><small>prazo estimado</small>2 a 4 dias úteis</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-informatica" role="tabpanel" aria-labelledby="tab-informatica" hidden>
+            <div class="service-grid">
+              <article class="service">
+                <span class="icon" aria-hidden="true">🪟</span>
+                <h3>Formatação completa</h3>
+                <p>Instalação limpa do sistema, drivers, programas essenciais e backup dos seus arquivos.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 120</span>
+                  <span class="deadline"><small>prazo estimado</small>1 dia útil</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🦠</span>
+                <h3>Remoção de vírus</h3>
+                <p>PC lento, cheio de propagandas ou com programas estranhos. Limpeza completa e antivírus configurado.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 100</span>
+                  <span class="deadline"><small>prazo estimado</small>Mesmo dia</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🚀</span>
+                <h3>Upgrade de SSD e memória</h3>
+                <p>Seu PC ligando em segundos: troca do HD por SSD e aumento de memória RAM, com migração dos dados.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 180</span>
+                  <span class="deadline"><small>prazo estimado</small>1 dia útil</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🌡️</span>
+                <h3>Limpeza e pasta térmica</h3>
+                <p>Limpeza interna completa, troca da pasta térmica e teste de temperatura. PC silencioso e sem travar.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 120</span>
+                  <span class="deadline"><small>prazo estimado</small>Mesmo dia</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🧩</span>
+                <h3>Reparo de placa (notebook e PC)</h3>
+                <p>Não liga, sem vídeo ou curto na placa-mãe. Diagnóstico em bancada e reparo em nível de componente.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 399</span>
+                  <span class="deadline"><small>prazo estimado</small>5 a 7 dias úteis</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">🖥️</span>
+                <h3>Montagem de PC</h3>
+                <p>Montagem de PC gamer ou de trabalho com suas peças (ou a gente indica a lista), testes e garantia de montagem.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 250</span>
+                  <span class="deadline"><small>prazo estimado</small>2 dias úteis</span>
+                </div>
+              </article>
+              <article class="service">
+                <span class="icon" aria-hidden="true">💾</span>
+                <h3>Backup e recuperação de dados</h3>
+                <p>HD ou SSD com defeito? Tentativa de recuperação de arquivos, fotos e documentos importantes.</p>
+                <div class="service-meta">
+                  <span class="price"><small>a partir de</small>R$ 199</span>
+                  <span class="deadline"><small>prazo estimado</small>3 a 5 dias úteis</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <p class="services-note">* Serviço no mesmo dia conforme disponibilidade de peças em estoque. Todos os preços e prazos desta página são fictícios, apenas para demonstração.</p>
+        </div>
+      </section>
+
+      <!-- Como funciona -->
+      <section class="how" id="como-funciona">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow">Como funciona</span>
+            <h2>Do defeito à retirada em 4 passos</h2>
+            <p class="lead">Sem enrolação: você acompanha cada etapa pelo WhatsApp.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="num">1</div>
+              <h3>Chama no WhatsApp</h3>
+              <p>Conta o que aconteceu com o aparelho. A gente já adianta uma prévia de preço e prazo.</p>
+            </article>
+            <article class="step">
+              <div class="num">2</div>
+              <h3>Diagnóstico e orçamento</h3>
+              <p>Testamos o aparelho na bancada e enviamos o orçamento completo, sem compromisso.</p>
+            </article>
+            <article class="step">
+              <div class="num">3</div>
+              <h3>Aprovação e reparo</h3>
+              <p>Só começamos com a sua aprovação. Reparo feito com peças testadas e fotos do processo.</p>
+            </article>
+            <article class="step">
+              <div class="num">4</div>
+              <h3>Retirada com garantia</h3>
+              <p>Você testa tudo na loja, paga como preferir e sai com a garantia de 90 dias por escrito.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulador -->
+      <section id="simulador">
+        <div class="wrap">
+          <span class="eyebrow">Orçamento rápido</span>
+          <h2>Simule o preço do seu reparo</h2>
+          <p class="lead" style="margin-bottom: 32px;">Escolha o aparelho e o serviço e veja na hora uma estimativa de preço e prazo. Depois, é só enviar pelo WhatsApp.</p>
+          <div class="sim-grid">
+            <form class="sim-box" id="simForm">
+              <div class="field">
+                <label for="simDevice">Tipo de aparelho</label>
+                <select id="simDevice" name="aparelho">
+                  <option value="celular">Celular</option>
+                  <option value="tablet">Tablet</option>
+                  <option value="notebook">Notebook</option>
+                  <option value="desktop">Computador (desktop)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="simService">Serviço</label>
+                <select id="simService" name="servico"></select>
+              </div>
+              <div class="sim-result" id="simResult" aria-live="polite">
+                <span class="sim-price" id="simPrice">—</span>
+                <p>Prazo estimado: <strong id="simDeadline">—</strong></p>
+                <p id="simDesc">Selecione o aparelho e o serviço para ver a estimativa.</p>
+              </div>
+              <a class="btn btn-wa" id="simWhats" href="https://wa.me/5511999999999" target="_blank" rel="noopener">💬 Enviar simulação pelo WhatsApp</a>
+              <p class="sim-note">Estimativa fictícia de demonstração. O número de WhatsApp (11) 99999-9999 também é fictício.</p>
+            </form>
+            <figure class="sim-photo">
+              <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80" alt="Técnico reparando equipamento eletrônico em bancada" loading="lazy" />
+              <figcaption>Bancada de reparos com microscópio, multímetro e ferramentas de precisão (imagem ilustrativa).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Depoimentos -->
+      <section id="depoimentos" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow">Depoimentos</span>
+            <h2>Quem consertou, recomenda</h2>
+            <p class="lead">Depoimentos fictícios, criados apenas para demonstrar o layout do site.</p>
+          </div>
+          <div class="testi-grid">
+            <article class="testi">
+              <div class="stars" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+              <p>“Trinquei a tela do celular numa sexta e no sábado já estava com ele novo. Orçamento certinho, sem surpresa no preço.”</p>
+              <strong>Juliana M.</strong>
+              <span>Troca de tela — São Roque</span>
+            </article>
+            <article class="testi">
+              <div class="stars" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+              <p>“Meu notebook levava 10 minutos para ligar. Com o SSD novo, liga em segundos. Explicaram tudo antes de fazer.”</p>
+              <strong>Roberto A.</strong>
+              <span>Upgrade de SSD — Mairinque</span>
+            </article>
+            <article class="testi">
+              <div class="stars" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+              <p>“A bateria do celular da minha mãe inchou e trocaram no mesmo dia, com garantia por escrito. Atendimento nota dez.”</p>
+              <strong>Fernanda C.</strong>
+              <span>Troca de bateria — São Roque</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow">Dúvidas frequentes</span>
+            <h2>Perguntas e respostas</h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">A garantia é de quanto tempo?<span class="chev" aria-hidden="true">▾</span></button>
+              <div class="faq-a" hidden>
+                <p>Todos os reparos têm garantia de 90 dias, cobrindo a peça trocada e a mão de obra do serviço feito. A garantia não cobre novos danos, como quedas, contato com líquidos ou mau uso após o reparo.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Qual é o prazo médio dos reparos?<span class="chev" aria-hidden="true">▾</span></button>
+              <div class="faq-a" hidden>
+                <p>Serviços simples, como troca de bateria, limpeza e remoção de vírus, costumam ficar prontos no mesmo dia. Trocas de tela levam algumas horas, e reparos de placa podem levar de 3 a 7 dias úteis, dependendo da peça.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">O orçamento é realmente gratuito?<span class="chev" aria-hidden="true">▾</span></button>
+              <div class="faq-a" hidden>
+                <p>Sim. O diagnóstico e o orçamento são gratuitos e sem compromisso: você recebe o preço fechado e só autoriza o reparo se concordar. Se não aprovar, retira o aparelho sem pagar nada.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Quais formas de pagamento vocês aceitam?<span class="chev" aria-hidden="true">▾</span></button>
+              <div class="faq-a" hidden>
+                <p>Pix, dinheiro, cartão de débito e cartão de crédito (com parcelamento conforme o valor). O pagamento é feito somente na retirada, depois de você testar o aparelho.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Vocês buscam e entregam o aparelho?<span class="chev" aria-hidden="true">▾</span></button>
+              <div class="faq-a" hidden>
+                <p>Sim, oferecemos busca e entrega em São Roque e região, com taxa calculada pelo endereço. É só chamar no WhatsApp, agendar o melhor horário e acompanhar o reparo à distância.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato -->
+      <section class="contact" id="contato">
+        <div class="wrap contact-grid">
+          <div>
+            <span class="eyebrow">Contato e localização</span>
+            <h2>Passe na loja ou chama no zap</h2>
+            <p class="lead">Endereço, horários e telefone abaixo são fictícios, apenas para demonstração.</p>
+            <ul class="contact-info">
+              <li>
+                <span class="icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong>Endereço (fictício)</strong>
+                  <span>Rua Exemplo, 123 – Centro, São Roque – SP, CEP 18130-000</span>
+                </div>
+              </li>
+              <li>
+                <span class="icon" aria-hidden="true">🕐</span>
+                <div>
+                  <strong>Horários</strong>
+                  <span>Segunda a sexta, das 9h às 18h • Sábado, das 9h às 13h</span>
+                </div>
+              </li>
+              <li>
+                <span class="icon" aria-hidden="true">💬</span>
+                <div>
+                  <strong>WhatsApp (fictício)</strong>
+                  <span>(11) 99999-9999 — número fictício de demonstração, não recebe mensagens reais.</span>
+                </div>
+              </li>
+              <li>
+                <span class="icon" aria-hidden="true">✉️</span>
+                <div>
+                  <strong>E-mail (fictício)</strong>
+                  <span>contato@techfix.exemplo.com.br</span>
+                </div>
+              </li>
+            </ul>
+            <p style="margin-top: 24px;">
+              <a class="btn btn-wa" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechFix%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+            </p>
+          </div>
+          <div class="contact-photo">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80" alt="Técnico trabalhando com notebook em laboratório de informática" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre o desenvolvedor -->
+      <section style="padding-top: 0;">
+        <div class="wrap">
+          <div class="dev-note">
+            <span class="icon" aria-hidden="true">👨‍💻</span>
+            <p><strong>Sobre este site:</strong> demonstração de portfólio criada por Vinícius Almendanha de Souza, desenvolvedor front-end e analista de suporte de TI com mais de 10 anos de experiência em infraestrutura e redes — experiência real que inspirou o tema desta assistência técnica fictícia. Feito à mão com HTML, CSS e JavaScript puro, sem frameworks.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <a class="logo" href="#inicio">Tech<span>Fix</span><small>Assistência Técnica</small></a>
+          <nav aria-label="Links do rodapé">
+            <ul>
+              <li><a href="#servicos">Serviços</a></li>
+              <li><a href="#simulador">Simulador</a></li>
+              <li><a href="#faq">Dúvidas</a></li>
+              <li><a href="#contato">Contato</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="credit">Site de demonstração criado por Vinícius Almendanha de Souza — Desenvolvedor Front-End • HTML, CSS e JavaScript • FATEC São Roque. Assistência, preços, prazos e contatos são fictícios, para fins de portfólio.</p>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechFix%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp (número fictício de demonstração)">💬</a>
+
+    <script>
+      // Menu mobile
+      (function () {
+        var btn = document.getElementById("menuBtn");
+        var links = document.getElementById("navLinks");
+        btn.addEventListener("click", function () {
+          var open = links.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+          btn.textContent = open ? "✕" : "☰";
+        });
+        links.addEventListener("click", function (e) {
+          if (e.target.closest("a")) {
+            links.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.setAttribute("aria-label", "Abrir menu");
+            btn.textContent = "☰";
+          }
+        });
+      })();
+
+      // Abas de serviços (Celulares / Informática)
+      (function () {
+        var tabs = document.querySelectorAll(".tab-btn");
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            tabs.forEach(function (t) {
+              var selected = t === tab;
+              t.setAttribute("aria-selected", selected ? "true" : "false");
+              document.getElementById("panel-" + t.getAttribute("data-tab")).hidden = !selected;
+            });
+          });
+        });
+      })();
+
+      // FAQ em acordeão
+      (function () {
+        document.querySelectorAll(".faq-item").forEach(function (item) {
+          var btn = item.querySelector(".faq-q");
+          var panel = item.querySelector(".faq-a");
+          btn.addEventListener("click", function () {
+            var open = btn.getAttribute("aria-expanded") === "true";
+            // Fecha os demais itens
+            document.querySelectorAll(".faq-q").forEach(function (other) {
+              other.setAttribute("aria-expanded", "false");
+              other.parentElement.querySelector(".faq-a").hidden = true;
+            });
+            btn.setAttribute("aria-expanded", open ? "false" : "true");
+            panel.hidden = open;
+          });
+        });
+      })();
+
+      // Simulador de orçamento
+      (function () {
+        var catalog = {
+          celular: [
+            { nome: "Troca de tela", preco: 249, prazo: "Mesmo dia", desc: "Tela nova com teste completo de touch, brilho e sensores." },
+            { nome: "Troca de bateria", preco: 129, prazo: "1 a 2 horas", desc: "Bateria nova com garantia de 90 dias." },
+            { nome: "Troca de conector de carga", preco: 149, prazo: "Mesmo dia", desc: "Reparo ou troca do conector, com teste de carregamento." },
+            { nome: "Reparo de placa", preco: 299, prazo: "3 a 5 dias úteis", desc: "Diagnóstico avançado em bancada, em nível de componente." },
+            { nome: "Backup e recuperação de dados", preco: 149, prazo: "2 a 4 dias úteis", desc: "Tentativa de recuperação de fotos, contatos e arquivos." }
+          ],
+          tablet: [
+            { nome: "Troca de tela", preco: 349, prazo: "1 a 2 dias úteis", desc: "Tela nova com teste completo de touch e imagem." },
+            { nome: "Troca de bateria", preco: 179, prazo: "Mesmo dia", desc: "Bateria nova com garantia de 90 dias." },
+            { nome: "Troca de conector de carga", preco: 169, prazo: "Mesmo dia", desc: "Reparo ou troca do conector, com teste de carregamento." },
+            { nome: "Reparo de placa", preco: 349, prazo: "3 a 5 dias úteis", desc: "Diagnóstico avançado em bancada, em nível de componente." }
+          ],
+          notebook: [
+            { nome: "Formatação completa", preco: 120, prazo: "1 dia útil", desc: "Sistema limpo, drivers, programas essenciais e backup dos arquivos." },
+            { nome: "Remoção de vírus", preco: 100, prazo: "Mesmo dia", desc: "Limpeza completa e antivírus configurado." },
+            { nome: "Upgrade de SSD e memória", preco: 180, prazo: "1 dia útil", desc: "Mão de obra do upgrade com migração dos seus dados (peças à parte)." },
+            { nome: "Limpeza e troca de pasta térmica", preco: 120, prazo: "Mesmo dia", desc: "Limpeza interna completa e teste de temperatura." },
+            { nome: "Troca de tela", preco: 399, prazo: "2 a 3 dias úteis", desc: "Tela nova com teste de imagem e dobradiças." },
+            { nome: "Reparo de placa", preco: 399, prazo: "5 a 7 dias úteis", desc: "Diagnóstico em bancada e reparo em nível de componente." },
+            { nome: "Backup e recuperação de dados", preco: 199, prazo: "3 a 5 dias úteis", desc: "Tentativa de recuperação de arquivos de HD ou SSD com defeito." }
+          ],
+          desktop: [
+            { nome: "Formatação completa", preco: 120, prazo: "1 dia útil", desc: "Sistema limpo, drivers, programas essenciais e backup dos arquivos." },
+            { nome: "Remoção de vírus", preco: 100, prazo: "Mesmo dia", desc: "Limpeza completa e antivírus configurado." },
+            { nome: "Upgrade de SSD e memória", preco: 180, prazo: "1 dia útil", desc: "Mão de obra do upgrade com migração dos seus dados (peças à parte)." },
+            { nome: "Limpeza e troca de pasta térmica", preco: 120, prazo: "Mesmo dia", desc: "Limpeza interna completa e teste de temperatura." },
+            { nome: "Montagem de PC", preco: 250, prazo: "2 dias úteis", desc: "Montagem completa, organização de cabos e testes de estresse." },
+            { nome: "Backup e recuperação de dados", preco: 199, prazo: "3 a 5 dias úteis", desc: "Tentativa de recuperação de arquivos de HD ou SSD com defeito." }
+          ]
+        };
+        var deviceNames = { celular: "Celular", tablet: "Tablet", notebook: "Notebook", desktop: "Computador (desktop)" };
+        var deviceSel = document.getElementById("simDevice");
+        var serviceSel = document.getElementById("simService");
+        var priceEl = document.getElementById("simPrice");
+        var deadlineEl = document.getElementById("simDeadline");
+        var descEl = document.getElementById("simDesc");
+        var whatsEl = document.getElementById("simWhats");
+        var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+        function fillServices() {
+          var list = catalog[deviceSel.value];
+          serviceSel.innerHTML = "";
+          list.forEach(function (s, i) {
+            var opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = s.nome;
+            serviceSel.appendChild(opt);
+          });
+          update();
+        }
+        function update() {
+          var s = catalog[deviceSel.value][Number(serviceSel.value) || 0];
+          if (!s) return;
+          priceEl.textContent = "a partir de " + fmt.format(s.preco);
+          deadlineEl.textContent = s.prazo;
+          descEl.textContent = s.desc;
+          var msg = "Olá! Fiz uma simulação no site da TechFix (demonstração): aparelho: " +
+            deviceNames[deviceSel.value] + "; serviço: " + s.nome +
+            "; estimativa: a partir de " + fmt.format(s.preco) + "; prazo: " + s.prazo +
+            ". Quero confirmar o orçamento.";
+          whatsEl.href = "https://wa.me/5511999999999?text=" + encodeURIComponent(msg);
+        }
+        deviceSel.addEventListener("change", fillServices);
+        serviceSel.addEventListener("change", update);
+        document.getElementById("simForm").addEventListener("submit", function (e) { e.preventDefault(); });
+        fillServices();
+      })();
+    </script>
+  </body>
+</html>
