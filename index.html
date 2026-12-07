@@ -25,7 +25,7 @@
         --accent-soft: rgba(11, 107, 255, 0.1);
         --hero-bg: #081a30;
         --hero-bg-2: #0b2a4d;
-        --wa: #22b358;
+        --wa: #1a8843;
         --wa-ink: #ffffff;
         --star: #f5a623;
         --header-bg: rgba(244, 247, 251, 0.88);
@@ -200,6 +200,11 @@
         header .nav { position: relative; }
         .diff-grid, .service-grid, .steps { grid-template-columns: 1fr; }
         .hero-cta .btn { width: 100%; }
+      }
+      /* Acessibilidade (WCAG 2.1 AA) */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto !important; }
       }
     </style>
   </head>
